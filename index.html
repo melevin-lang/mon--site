@@ -155,6 +155,11 @@ section h2 {
 details summary { cursor: pointer; color: var(--accent-dark); font-weight: 500; }
 details ul, details ol { margin: 6px 0 0; padding-left: 20px; }
 
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] > *:not(summary) { display: block; }
+details .inclus, details .atelier-body, details .recipe-body { max-height: none !important; overflow: visible !important; opacity: 1 !important; }
+
 /* Calendrier */
 .cal-head { display: flex; align-items: center; justify-content: space-between; text-transform: capitalize; }
 .nav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 1.2rem; cursor: pointer; color: var(--ink); }
@@ -206,9 +211,6 @@ footer { color: var(--muted); font-size: .85rem; }
   object-fit: cover;
   border-radius: 10px;
   flex-shrink: 0;
-}
-.recipe{
-  background:##f1e6d4; !important;
 }
 .opt-txt { flex: 1; min-width: 0; }
 .opt .p { margin-left: auto; white-space: nowrap; }
@@ -263,6 +265,12 @@ footer { color: var(--muted); font-size: .85rem; }
   .recipe-layout { grid-template-columns: 1fr; }
   .recipe-images { order: -1; position: static; flex-direction: row; flex-wrap: wrap; }
   .recipe-image { flex: 1 1 45%; max-height: 200px; }
+}
+
+/* Photo en haut sur téléphone */
+@media (max-width: 760px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero .portrait { order: -1; max-height: 320px; }
 }
 
 </style>
@@ -606,7 +614,7 @@ ateliers: [
     }
   ],
 
-  contact: { email: "melissapoitevinpro@gmail.com", telephone: "+33678430130", instagram: "@instantbarby_melissa" },
+  contact: { email: "melissapoitevinpro@gmail.com", telephone: "+33678430130", instagram: "@instantbar_melissa" },
 
   /* Dates déjà réservées, une par ligne, au format "AAAA-MM-JJ". Exemple : "2027-06-12", */
   datesReservees: [
@@ -630,6 +638,14 @@ ateliers: [
  "2027-04-25" ,
  "2027-07-16" ,
  "2027-07-17" ,
+ "2026-12-17" ,
+ "2027-02-07" ,
+ "2027-02-13" ,
+ "2027-02-14" ,
+ "2027-05-08" ,
+ "2026-12-26" ,
+ "2026-12-27" ,
+ "2027-08-14" ,
  "2027-07-18"
   ],
 
@@ -654,7 +670,7 @@ ateliers: [
 
   options: [
     { id: "verre", label: "Verrerie",image:"image/old-fashion.png", desc: "Livraison, mise en place, gestion et nettoyage inclus.", type: "invite", prix: 2.1 },  
-    { id: "glac",  label: "Glaçons", image: "image/glacons.jpg", desc: "Claçons ou glace pilée indispensable à la réalisation des cocktails", type: "glacons", prix: 2.5, invitesParTranche: 10, kgParTranche: 2 }, 
+    { id: "glac",  label: "Glaçons", image: "image/glacons.jpg", desc: "Glaçons ou glace pilée indispensable à la réalisation des cocktails", type: "glacons", prix: 2.5, invitesParTranche: 10, kgParTranche: 2 }, 
     { id: "bar",   label: "Bar mobile",image: "image/bar.jpeg", desc: "Le bar installé et décoré sur votre lieu",               type: "forfait", prix: 60 },
     { id: "drink",   label: "Jar de rafraîchissement  maison",image: "image/fontaine.jpg",             desc: "Citronnade, Thé glacé ou Eau aromatisée maison", type: "invite", prix: 1.25 },
     { id: "market",   label: "Courses",image: "image/courses.jpg",             desc: "Je m'occupe de réaliser les achats des boissons pour vous, en fonction des cocktails choisis, je vous fournirais une estimation du montant des courses", type: "forfait", prix: 30 },
@@ -673,6 +689,7 @@ ateliers: [
   ],
 
   piedDePage: "Les montants sont des estimations hors boissons. Je vous remets une liste de courses pour que vous choisissiez vos boissons selon vos goûts et votre budget."
+
 };
 </script>
 
@@ -692,11 +709,11 @@ ateliers: [
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function num(id, def) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : def; }
   function isBlocked(key) { return S.datesReservees.indexOf(key) !== -1; }
-  $('f-type').innerHTML = S.types.map(function (t) {
+  
+  // Remplit le menu "Type d'événement"
+  $('f-type').innerHTML = S.types.map(function (t){
     return '<option>' + esc(t) + '</option>';
   }).join('');
-
-  
   /* ---------- Présentation ---------- */
   $('eyebrow').textContent = S.eyebrow;
   $('title').textContent = S.titre;
